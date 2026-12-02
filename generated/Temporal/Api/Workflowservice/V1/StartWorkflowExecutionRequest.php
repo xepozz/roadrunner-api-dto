@@ -187,11 +187,41 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
      */
     protected $eager_worker_deployment_options = null;
     /**
+     * Experimental.
      * Time-skipping configuration. If not set, time skipping is disabled.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingConfig time_skipping_config = 29;</code>
      */
     protected $time_skipping_config = null;
+    /**
+     * Serialization context propagated from the Nexus caller that started this workflow.
+     *
+     * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 30;</code>
+     */
+    protected $propagated_nexus_serialization_context = null;
+    /**
+     * Experimental.
+     * Time-skipping state propagated by the execution that started this workflow.
+     * This field is intended for use by the Temporal server, for example when a schedule
+     * starts a workflow, and is not intended to be set by external clients.
+     *
+     * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 31;</code>
+     */
+    protected $time_skipping_state_propagation = null;
+    /**
+     * Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     * the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>string eager_worker_control_task_queue = 32;</code>
+     */
+    protected $eager_worker_control_task_queue = '';
+    /**
+     * Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     * Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities eager_worker_capabilities = 33;</code>
+     */
+    protected $eager_worker_capabilities = null;
 
     /**
      * Constructor.
@@ -268,7 +298,21 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
      *     @type \Temporal\Api\Deployment\V1\WorkerDeploymentOptions $eager_worker_deployment_options
      *           Deployment Options of the worker who will process the eager task. Passed when `request_eager_execution=true`.
      *     @type \Temporal\Api\Common\V1\TimeSkippingConfig $time_skipping_config
+     *           Experimental.
      *           Time-skipping configuration. If not set, time skipping is disabled.
+     *     @type \Temporal\Api\Nexus\V1\PropagatedSerializationContext $propagated_nexus_serialization_context
+     *           Serialization context propagated from the Nexus caller that started this workflow.
+     *     @type \Temporal\Api\Common\V1\TimeSkippingStatePropagation $time_skipping_state_propagation
+     *           Experimental.
+     *           Time-skipping state propagated by the execution that started this workflow.
+     *           This field is intended for use by the Temporal server, for example when a schedule
+     *           starts a workflow, and is not intended to be set by external clients.
+     *     @type string $eager_worker_control_task_queue
+     *           Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     *           the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *     @type \Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities $eager_worker_capabilities
+     *           Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     *           Used only when eager execution is accepted.
      * }
      */
     public function __construct($data = NULL) {
@@ -1174,6 +1218,7 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * Experimental.
      * Time-skipping configuration. If not set, time skipping is disabled.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingConfig time_skipping_config = 29;</code>
@@ -1195,6 +1240,7 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * Experimental.
      * Time-skipping configuration. If not set, time skipping is disabled.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingConfig time_skipping_config = 29;</code>
@@ -1204,6 +1250,147 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
     public function setTimeSkippingConfig(\Temporal\Api\Common\V1\TimeSkippingConfig|null $var)
     {
         $this->time_skipping_config = $var;
+
+        return $this;
+    }
+
+    /**
+     * Serialization context propagated from the Nexus caller that started this workflow.
+     *
+     * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 30;</code>
+     * @return \Temporal\Api\Nexus\V1\PropagatedSerializationContext|null
+     */
+    public function getPropagatedNexusSerializationContext()
+    {
+        return $this->propagated_nexus_serialization_context;
+    }
+
+    public function hasPropagatedNexusSerializationContext()
+    {
+        return isset($this->propagated_nexus_serialization_context);
+    }
+
+    public function clearPropagatedNexusSerializationContext()
+    {
+        unset($this->propagated_nexus_serialization_context);
+    }
+
+    /**
+     * Serialization context propagated from the Nexus caller that started this workflow.
+     *
+     * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 30;</code>
+     * @param \Temporal\Api\Nexus\V1\PropagatedSerializationContext $var
+     * @return $this
+     */
+    public function setPropagatedNexusSerializationContext(\Temporal\Api\Nexus\V1\PropagatedSerializationContext|null $var)
+    {
+        $this->propagated_nexus_serialization_context = $var;
+
+        return $this;
+    }
+
+    /**
+     * Experimental.
+     * Time-skipping state propagated by the execution that started this workflow.
+     * This field is intended for use by the Temporal server, for example when a schedule
+     * starts a workflow, and is not intended to be set by external clients.
+     *
+     * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 31;</code>
+     * @return \Temporal\Api\Common\V1\TimeSkippingStatePropagation|null
+     */
+    public function getTimeSkippingStatePropagation()
+    {
+        return $this->time_skipping_state_propagation;
+    }
+
+    public function hasTimeSkippingStatePropagation()
+    {
+        return isset($this->time_skipping_state_propagation);
+    }
+
+    public function clearTimeSkippingStatePropagation()
+    {
+        unset($this->time_skipping_state_propagation);
+    }
+
+    /**
+     * Experimental.
+     * Time-skipping state propagated by the execution that started this workflow.
+     * This field is intended for use by the Temporal server, for example when a schedule
+     * starts a workflow, and is not intended to be set by external clients.
+     *
+     * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 31;</code>
+     * @param \Temporal\Api\Common\V1\TimeSkippingStatePropagation $var
+     * @return $this
+     */
+    public function setTimeSkippingStatePropagation(\Temporal\Api\Common\V1\TimeSkippingStatePropagation|null $var)
+    {
+        $this->time_skipping_state_propagation = $var;
+
+        return $this;
+    }
+
+    /**
+     * Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     * the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>string eager_worker_control_task_queue = 32;</code>
+     * @return string
+     */
+    public function getEagerWorkerControlTaskQueue()
+    {
+        return $this->eager_worker_control_task_queue;
+    }
+
+    /**
+     * Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     * the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>string eager_worker_control_task_queue = 32;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setEagerWorkerControlTaskQueue(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->eager_worker_control_task_queue = $var;
+
+        return $this;
+    }
+
+    /**
+     * Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     * Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities eager_worker_capabilities = 33;</code>
+     * @return \Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities|null
+     */
+    public function getEagerWorkerCapabilities()
+    {
+        return $this->eager_worker_capabilities;
+    }
+
+    public function hasEagerWorkerCapabilities()
+    {
+        return isset($this->eager_worker_capabilities);
+    }
+
+    public function clearEagerWorkerCapabilities()
+    {
+        unset($this->eager_worker_capabilities);
+    }
+
+    /**
+     * Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     * Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities eager_worker_capabilities = 33;</code>
+     * @param \Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities $var
+     * @return $this
+     */
+    public function setEagerWorkerCapabilities(\Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities|null $var)
+    {
+        $this->eager_worker_capabilities = $var;
 
         return $this;
     }
