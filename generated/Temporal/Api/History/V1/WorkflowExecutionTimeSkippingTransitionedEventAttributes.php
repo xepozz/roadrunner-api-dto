@@ -11,8 +11,9 @@ use Google\Protobuf\RepeatedField;
 
 /**
  * Attributes for an event indicating that time skipping state changed for a workflow execution:
- * either time was advanced, or time skipping was stopped automatically due to the fast_forward completing.
+ * either time was advanced, or time skipping was stopped automatically when the fast-forward completed.
  * The worker_may_ignore field in HistoryEvent should always be set true for this event.
+ * Experimental. Might change in the future.
  *
  * Generated from protobuf message <code>temporal.api.history.v1.WorkflowExecutionTimeSkippingTransitionedEventAttributes</code>
  */
@@ -25,7 +26,7 @@ class WorkflowExecutionTimeSkippingTransitionedEventAttributes extends \Google\P
      */
     protected $target_time = null;
     /**
-     * When true, time skipping has been stopped automatically due to a call to fast_forward completing.
+     * When true, time skipping has been stopped automatically because the fast-forward reached its target time.
      * (-- api-linter: core::0140::prepositions=disabled
      *     aip.dev/not-precedent: "after" is used to indicate temporal ordering. --)
      *
@@ -48,7 +49,7 @@ class WorkflowExecutionTimeSkippingTransitionedEventAttributes extends \Google\P
      *     @type \Google\Protobuf\Timestamp $target_time
      *           The virtual time point that time skipping advanced to.
      *     @type bool $disabled_after_fast_forward
-     *           When true, time skipping has been stopped automatically due to a call to fast_forward completing.
+     *           When true, time skipping has been stopped automatically because the fast-forward reached its target time.
      *           (-- api-linter: core::0140::prepositions=disabled
      *               aip.dev/not-precedent: "after" is used to indicate temporal ordering. --)
      *     @type \Google\Protobuf\Timestamp $wall_clock_time
@@ -96,7 +97,7 @@ class WorkflowExecutionTimeSkippingTransitionedEventAttributes extends \Google\P
     }
 
     /**
-     * When true, time skipping has been stopped automatically due to a call to fast_forward completing.
+     * When true, time skipping has been stopped automatically because the fast-forward reached its target time.
      * (-- api-linter: core::0140::prepositions=disabled
      *     aip.dev/not-precedent: "after" is used to indicate temporal ordering. --)
      *
@@ -109,7 +110,7 @@ class WorkflowExecutionTimeSkippingTransitionedEventAttributes extends \Google\P
     }
 
     /**
-     * When true, time skipping has been stopped automatically due to a call to fast_forward completing.
+     * When true, time skipping has been stopped automatically because the fast-forward reached its target time.
      * (-- api-linter: core::0140::prepositions=disabled
      *     aip.dev/not-precedent: "after" is used to indicate temporal ordering. --)
      *

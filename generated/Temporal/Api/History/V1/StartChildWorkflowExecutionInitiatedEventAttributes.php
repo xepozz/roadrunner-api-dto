@@ -122,14 +122,16 @@ class StartChildWorkflowExecutionInitiatedEventAttributes extends \Google\Protob
      */
     protected $priority = null;
     /**
+     * Experimental.
      * The propagated time-skipping configuration for the child workflow.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingConfig time_skipping_config = 21;</code>
      */
     protected $time_skipping_config = null;
     /**
-     * The time-skipping state propagated from the parent workflow. This can be nil if no time skipping
-     * has occurred or there is no previous run.
+     * Experimental.
+     * The time-skipping state propagated from the parent workflow.
+     * Unset if no time-skipping state was propagated.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 23;</code>
      */
@@ -183,10 +185,12 @@ class StartChildWorkflowExecutionInitiatedEventAttributes extends \Google\Protob
      *     @type \Temporal\Api\Common\V1\Priority $priority
      *           Priority metadata
      *     @type \Temporal\Api\Common\V1\TimeSkippingConfig $time_skipping_config
+     *           Experimental.
      *           The propagated time-skipping configuration for the child workflow.
      *     @type \Temporal\Api\Common\V1\TimeSkippingStatePropagation $time_skipping_state_propagation
-     *           The time-skipping state propagated from the parent workflow. This can be nil if no time skipping
-     *           has occurred or there is no previous run.
+     *           Experimental.
+     *           The time-skipping state propagated from the parent workflow.
+     *           Unset if no time-skipping state was propagated.
      *     @type \Temporal\Api\Workflow\V1\VersioningOverride $versioning_override
      *           Versioning override requested for the child workflow. If present, this explicit override
      *           takes precedence over versioning behavior inherited from the parent workflow.
@@ -798,6 +802,7 @@ class StartChildWorkflowExecutionInitiatedEventAttributes extends \Google\Protob
     }
 
     /**
+     * Experimental.
      * The propagated time-skipping configuration for the child workflow.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingConfig time_skipping_config = 21;</code>
@@ -819,6 +824,7 @@ class StartChildWorkflowExecutionInitiatedEventAttributes extends \Google\Protob
     }
 
     /**
+     * Experimental.
      * The propagated time-skipping configuration for the child workflow.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingConfig time_skipping_config = 21;</code>
@@ -833,8 +839,9 @@ class StartChildWorkflowExecutionInitiatedEventAttributes extends \Google\Protob
     }
 
     /**
-     * The time-skipping state propagated from the parent workflow. This can be nil if no time skipping
-     * has occurred or there is no previous run.
+     * Experimental.
+     * The time-skipping state propagated from the parent workflow.
+     * Unset if no time-skipping state was propagated.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 23;</code>
      * @return \Temporal\Api\Common\V1\TimeSkippingStatePropagation|null
@@ -855,8 +862,9 @@ class StartChildWorkflowExecutionInitiatedEventAttributes extends \Google\Protob
     }
 
     /**
-     * The time-skipping state propagated from the parent workflow. This can be nil if no time skipping
-     * has occurred or there is no previous run.
+     * Experimental.
+     * The time-skipping state propagated from the parent workflow.
+     * Unset if no time-skipping state was propagated.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 23;</code>
      * @param \Temporal\Api\Common\V1\TimeSkippingStatePropagation $var

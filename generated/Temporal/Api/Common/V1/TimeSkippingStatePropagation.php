@@ -12,20 +12,22 @@ use Google\Protobuf\RepeatedField;
 /**
  * The time-skipping state that needs to be propagated from one execution to another, or through a chain of runs
  * within the same execution.
+ * Experimental. Might change in the future.
  *
  * Generated from protobuf message <code>temporal.api.common.v1.TimeSkippingStatePropagation</code>
  */
 class TimeSkippingStatePropagation extends \Google\Protobuf\Internal\Message
 {
     /**
-     * The time skipped by the previous run. It is propagated both to executions started by the
-     * current execution and through a chain of runs (CaN, cron, retry).
+     * The accumulated skipped duration inherited from the execution or previous run that started this run.
+     * It is propagated both to newly started executions and through a chain of runs (continue-as-new, cron, retry).
      *
      * Generated from protobuf field <code>.google.protobuf.Duration initial_skipped_duration = 1;</code>
      */
     protected $initial_skipped_duration = null;
     /**
-     * The fast-forward target time. It only propagates across a chain of runs within the same execution.
+     * The fast-forward target time. It propagates across a chain of runs within the same execution, and to
+     * transitively related executions when FastForwardConfig.enable_fast_forward_propagation is set.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp fast_forward_target_time = 2;</code>
      */
@@ -44,10 +46,11 @@ class TimeSkippingStatePropagation extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Google\Protobuf\Duration $initial_skipped_duration
-     *           The time skipped by the previous run. It is propagated both to executions started by the
-     *           current execution and through a chain of runs (CaN, cron, retry).
+     *           The accumulated skipped duration inherited from the execution or previous run that started this run.
+     *           It is propagated both to newly started executions and through a chain of runs (continue-as-new, cron, retry).
      *     @type \Google\Protobuf\Timestamp $fast_forward_target_time
-     *           The fast-forward target time. It only propagates across a chain of runs within the same execution.
+     *           The fast-forward target time. It propagates across a chain of runs within the same execution, and to
+     *           transitively related executions when FastForwardConfig.enable_fast_forward_propagation is set.
      *     @type int $initial_skip_count
      *           The initial skip count. It only propagates across a chain of runs within the same execution.
      * }
@@ -58,8 +61,8 @@ class TimeSkippingStatePropagation extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The time skipped by the previous run. It is propagated both to executions started by the
-     * current execution and through a chain of runs (CaN, cron, retry).
+     * The accumulated skipped duration inherited from the execution or previous run that started this run.
+     * It is propagated both to newly started executions and through a chain of runs (continue-as-new, cron, retry).
      *
      * Generated from protobuf field <code>.google.protobuf.Duration initial_skipped_duration = 1;</code>
      * @return \Google\Protobuf\Duration|null
@@ -80,8 +83,8 @@ class TimeSkippingStatePropagation extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The time skipped by the previous run. It is propagated both to executions started by the
-     * current execution and through a chain of runs (CaN, cron, retry).
+     * The accumulated skipped duration inherited from the execution or previous run that started this run.
+     * It is propagated both to newly started executions and through a chain of runs (continue-as-new, cron, retry).
      *
      * Generated from protobuf field <code>.google.protobuf.Duration initial_skipped_duration = 1;</code>
      * @param \Google\Protobuf\Duration $var
@@ -95,7 +98,8 @@ class TimeSkippingStatePropagation extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The fast-forward target time. It only propagates across a chain of runs within the same execution.
+     * The fast-forward target time. It propagates across a chain of runs within the same execution, and to
+     * transitively related executions when FastForwardConfig.enable_fast_forward_propagation is set.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp fast_forward_target_time = 2;</code>
      * @return \Google\Protobuf\Timestamp|null
@@ -116,7 +120,8 @@ class TimeSkippingStatePropagation extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The fast-forward target time. It only propagates across a chain of runs within the same execution.
+     * The fast-forward target time. It propagates across a chain of runs within the same execution, and to
+     * transitively related executions when FastForwardConfig.enable_fast_forward_propagation is set.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp fast_forward_target_time = 2;</code>
      * @param \Google\Protobuf\Timestamp $var

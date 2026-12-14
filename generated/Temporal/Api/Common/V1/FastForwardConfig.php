@@ -10,6 +10,10 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
+ * Controls a time-skipping fast-forward for an execution.
+ * Fast-forwarding is automatic and only skips time when there is no in-flight work; it does not force a clock jump.
+ * Experimental. Might change in the future.
+ *
  * Generated from protobuf message <code>temporal.api.common.v1.FastForwardConfig</code>
  */
 class FastForwardConfig extends \Google\Protobuf\Internal\Message
@@ -26,15 +30,26 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
      * Fast-forward the current execution by this duration ahead of the current execution time; required field.
      * The duration yields a target time (current execution time + duration), surfaced as `target_time` in
      * TimeSkippingFastForwardInfo. Once virtual time reaches that target, the fast-forward completes, time
-     * skipping is disabled, and no further time is skipped. Time skipping can be resumed either
-     * by updating the TimeSkippingConfig with a new FastForwardConfig, or by clearing the FastForwardConfig
-     * to skip through to the end of the execution.
+     * skipping is disabled, and no further time is skipped. To resume, update TimeSkippingConfig with
+     * enabled set to true and either a new fast_forward_config or no fast_forward_config to skip through
+     * to the end of the execution.
      * If this duration exceeds the remaining execution timeout, time will not pass beyond the end
      * of the execution, and the fast-forward won't have a chance to complete.
      *
      * Generated from protobuf field <code>.google.protobuf.Duration duration = 2;</code>
      */
     protected $duration = null;
+    /**
+     * By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     * propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     * Set this to true to propagate the same absolute fast-forward target time to those related executions
+     * at startup, rather than calculating a new target from the duration for each execution.
+     * Note that different executions may complete the fast-forward at different physical times, so poll the
+     * specific execution you are waiting on.
+     *
+     * Generated from protobuf field <code>bool enable_fast_forward_propagation = 3;</code>
+     */
+    protected $enable_fast_forward_propagation = false;
 
     /**
      * Constructor.
@@ -50,11 +65,18 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
      *           Fast-forward the current execution by this duration ahead of the current execution time; required field.
      *           The duration yields a target time (current execution time + duration), surfaced as `target_time` in
      *           TimeSkippingFastForwardInfo. Once virtual time reaches that target, the fast-forward completes, time
-     *           skipping is disabled, and no further time is skipped. Time skipping can be resumed either
-     *           by updating the TimeSkippingConfig with a new FastForwardConfig, or by clearing the FastForwardConfig
-     *           to skip through to the end of the execution.
+     *           skipping is disabled, and no further time is skipped. To resume, update TimeSkippingConfig with
+     *           enabled set to true and either a new fast_forward_config or no fast_forward_config to skip through
+     *           to the end of the execution.
      *           If this duration exceeds the remaining execution timeout, time will not pass beyond the end
      *           of the execution, and the fast-forward won't have a chance to complete.
+     *     @type bool $enable_fast_forward_propagation
+     *           By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     *           propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     *           Set this to true to propagate the same absolute fast-forward target time to those related executions
+     *           at startup, rather than calculating a new target from the duration for each execution.
+     *           Note that different executions may complete the fast-forward at different physical times, so poll the
+     *           specific execution you are waiting on.
      * }
      */
     public function __construct($data = NULL) {
@@ -96,9 +118,9 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
      * Fast-forward the current execution by this duration ahead of the current execution time; required field.
      * The duration yields a target time (current execution time + duration), surfaced as `target_time` in
      * TimeSkippingFastForwardInfo. Once virtual time reaches that target, the fast-forward completes, time
-     * skipping is disabled, and no further time is skipped. Time skipping can be resumed either
-     * by updating the TimeSkippingConfig with a new FastForwardConfig, or by clearing the FastForwardConfig
-     * to skip through to the end of the execution.
+     * skipping is disabled, and no further time is skipped. To resume, update TimeSkippingConfig with
+     * enabled set to true and either a new fast_forward_config or no fast_forward_config to skip through
+     * to the end of the execution.
      * If this duration exceeds the remaining execution timeout, time will not pass beyond the end
      * of the execution, and the fast-forward won't have a chance to complete.
      *
@@ -124,9 +146,9 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
      * Fast-forward the current execution by this duration ahead of the current execution time; required field.
      * The duration yields a target time (current execution time + duration), surfaced as `target_time` in
      * TimeSkippingFastForwardInfo. Once virtual time reaches that target, the fast-forward completes, time
-     * skipping is disabled, and no further time is skipped. Time skipping can be resumed either
-     * by updating the TimeSkippingConfig with a new FastForwardConfig, or by clearing the FastForwardConfig
-     * to skip through to the end of the execution.
+     * skipping is disabled, and no further time is skipped. To resume, update TimeSkippingConfig with
+     * enabled set to true and either a new fast_forward_config or no fast_forward_config to skip through
+     * to the end of the execution.
      * If this duration exceeds the remaining execution timeout, time will not pass beyond the end
      * of the execution, and the fast-forward won't have a chance to complete.
      *
@@ -137,6 +159,41 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
     public function setDuration(\Google\Protobuf\Duration|null $var)
     {
         $this->duration = $var;
+
+        return $this;
+    }
+
+    /**
+     * By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     * propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     * Set this to true to propagate the same absolute fast-forward target time to those related executions
+     * at startup, rather than calculating a new target from the duration for each execution.
+     * Note that different executions may complete the fast-forward at different physical times, so poll the
+     * specific execution you are waiting on.
+     *
+     * Generated from protobuf field <code>bool enable_fast_forward_propagation = 3;</code>
+     * @return bool
+     */
+    public function getEnableFastForwardPropagation()
+    {
+        return $this->enable_fast_forward_propagation;
+    }
+
+    /**
+     * By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     * propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     * Set this to true to propagate the same absolute fast-forward target time to those related executions
+     * at startup, rather than calculating a new target from the duration for each execution.
+     * Note that different executions may complete the fast-forward at different physical times, so poll the
+     * specific execution you are waiting on.
+     *
+     * Generated from protobuf field <code>bool enable_fast_forward_propagation = 3;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setEnableFastForwardPropagation(bool $var)
+    {
+        $this->enable_fast_forward_propagation = $var;
 
         return $this;
     }

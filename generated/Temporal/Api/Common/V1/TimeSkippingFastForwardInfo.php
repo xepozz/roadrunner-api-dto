@@ -11,19 +11,20 @@ use Google\Protobuf\RepeatedField;
 
 /**
  * TimeSkippingFastForwardInfo describes the current time-skipping fast-forward on an execution.
+ * Experimental. Might change in the future.
  *
  * Generated from protobuf message <code>temporal.api.common.v1.TimeSkippingFastForwardInfo</code>
  */
 class TimeSkippingFastForwardInfo extends \Google\Protobuf\Internal\Message
 {
     /**
-     * The client-supplied `fast_forward` duration.
+     * The duration from FastForwardConfig.duration.
      *
      * Generated from protobuf field <code>.google.protobuf.Duration fast_forward_duration = 1;</code>
      */
     protected $fast_forward_duration = null;
     /**
-     * The client-supplied ID set alongside `fast_forward` duration.
+     * The client-supplied ID from FastForwardConfig.id.
      *
      * Generated from protobuf field <code>string fast_forward_id = 2;</code>
      */
@@ -48,9 +49,9 @@ class TimeSkippingFastForwardInfo extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Google\Protobuf\Duration $fast_forward_duration
-     *           The client-supplied `fast_forward` duration.
+     *           The duration from FastForwardConfig.duration.
      *     @type string $fast_forward_id
-     *           The client-supplied ID set alongside `fast_forward` duration.
+     *           The client-supplied ID from FastForwardConfig.id.
      *     @type \Google\Protobuf\Timestamp $target_time
      *           The target virtual time at which the fast-forward completes.
      *     @type bool $has_completed
@@ -63,7 +64,7 @@ class TimeSkippingFastForwardInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The client-supplied `fast_forward` duration.
+     * The duration from FastForwardConfig.duration.
      *
      * Generated from protobuf field <code>.google.protobuf.Duration fast_forward_duration = 1;</code>
      * @return \Google\Protobuf\Duration|null
@@ -84,7 +85,7 @@ class TimeSkippingFastForwardInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The client-supplied `fast_forward` duration.
+     * The duration from FastForwardConfig.duration.
      *
      * Generated from protobuf field <code>.google.protobuf.Duration fast_forward_duration = 1;</code>
      * @param \Google\Protobuf\Duration $var
@@ -98,7 +99,7 @@ class TimeSkippingFastForwardInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The client-supplied ID set alongside `fast_forward` duration.
+     * The client-supplied ID from FastForwardConfig.id.
      *
      * Generated from protobuf field <code>string fast_forward_id = 2;</code>
      * @return string
@@ -109,7 +110,7 @@ class TimeSkippingFastForwardInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * The client-supplied ID set alongside `fast_forward` duration.
+     * The client-supplied ID from FastForwardConfig.id.
      *
      * Generated from protobuf field <code>string fast_forward_id = 2;</code>
      * @param string $var

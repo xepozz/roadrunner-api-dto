@@ -169,6 +169,19 @@ class PollActivityTaskQueueResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.temporal.api.taskqueue.v1.PollerGroupsInfo poller_groups_info = 22;</code>
      */
     protected $poller_groups_info = null;
+    /**
+     * Serialization context propagated from the Nexus caller that started this activity.
+     *
+     * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 23;</code>
+     */
+    protected $propagated_nexus_serialization_context = null;
+    /**
+     * For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     * activity has the same value. Zero for a standalone activity, or if the server does not set it.
+     *
+     * Generated from protobuf field <code>int64 scheduled_event_id = 24;</code>
+     */
+    protected $scheduled_event_id = 0;
 
     /**
      * Constructor.
@@ -243,6 +256,11 @@ class PollActivityTaskQueueResponse extends \Google\Protobuf\Internal\Message
      *             2. Try to assign the next poll to a group without any pending polls,
      *             3. If every group has some pending polls, assign the next poll to a group randomly
      *               according to the weights.
+     *     @type \Temporal\Api\Nexus\V1\PropagatedSerializationContext $propagated_nexus_serialization_context
+     *           Serialization context propagated from the Nexus caller that started this activity.
+     *     @type int|string $scheduled_event_id
+     *           For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     *           activity has the same value. Zero for a standalone activity, or if the server does not set it.
      * }
      */
     public function __construct($data = NULL) {
@@ -1014,6 +1032,69 @@ class PollActivityTaskQueueResponse extends \Google\Protobuf\Internal\Message
     public function setPollerGroupsInfo(\Temporal\Api\Taskqueue\V1\PollerGroupsInfo|null $var)
     {
         $this->poller_groups_info = $var;
+
+        return $this;
+    }
+
+    /**
+     * Serialization context propagated from the Nexus caller that started this activity.
+     *
+     * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 23;</code>
+     * @return \Temporal\Api\Nexus\V1\PropagatedSerializationContext|null
+     */
+    public function getPropagatedNexusSerializationContext()
+    {
+        return $this->propagated_nexus_serialization_context;
+    }
+
+    public function hasPropagatedNexusSerializationContext()
+    {
+        return isset($this->propagated_nexus_serialization_context);
+    }
+
+    public function clearPropagatedNexusSerializationContext()
+    {
+        unset($this->propagated_nexus_serialization_context);
+    }
+
+    /**
+     * Serialization context propagated from the Nexus caller that started this activity.
+     *
+     * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 23;</code>
+     * @param \Temporal\Api\Nexus\V1\PropagatedSerializationContext $var
+     * @return $this
+     */
+    public function setPropagatedNexusSerializationContext(\Temporal\Api\Nexus\V1\PropagatedSerializationContext|null $var)
+    {
+        $this->propagated_nexus_serialization_context = $var;
+
+        return $this;
+    }
+
+    /**
+     * For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     * activity has the same value. Zero for a standalone activity, or if the server does not set it.
+     *
+     * Generated from protobuf field <code>int64 scheduled_event_id = 24;</code>
+     * @return int|string
+     */
+    public function getScheduledEventId()
+    {
+        return $this->scheduled_event_id;
+    }
+
+    /**
+     * For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     * activity has the same value. Zero for a standalone activity, or if the server does not set it.
+     *
+     * Generated from protobuf field <code>int64 scheduled_event_id = 24;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setScheduledEventId(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->scheduled_event_id = $var;
 
         return $this;
     }

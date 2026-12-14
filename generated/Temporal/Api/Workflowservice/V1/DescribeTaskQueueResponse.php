@@ -59,6 +59,14 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
      */
     protected $effective_rate_limit = null;
     /**
+     * Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     * the root partition. When false, fairness keys and weights set on tasks do not affect
+     * dispatch order.
+     *
+     * Generated from protobuf field <code>bool fairness_enabled = 9;</code>
+     */
+    protected $fairness_enabled = false;
+    /**
      * Deprecated.
      * Status of the task queue. Only populated when `include_task_queue_status` is set to true in the request.
      *
@@ -75,6 +83,15 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
      * @deprecated
      */
     private $versions_info;
+    /**
+     * EXPERIMENTAL. This field is subject to change or removal in the future.
+     * The approximate count of loaded single-session queues in matching service for the whole namespace.
+     * Meant for use of scaling controllers to limit concurrency of single-session workers.
+     * Only set if `report_stats` is set on the request.
+     *
+     * Generated from protobuf field <code>int64 loaded_single_session_queues = 10;</code>
+     */
+    protected $loaded_single_session_queues = 0;
 
     /**
      * Constructor.
@@ -104,6 +121,10 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
      *     @type \Temporal\Api\Taskqueue\V1\TaskQueueConfig $config
      *           Only populated if report_task_queue_config is set to true.
      *     @type \Temporal\Api\Workflowservice\V1\DescribeTaskQueueResponse\EffectiveRateLimit $effective_rate_limit
+     *     @type bool $fairness_enabled
+     *           Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     *           the root partition. When false, fairness keys and weights set on tasks do not affect
+     *           dispatch order.
      *     @type \Temporal\Api\Taskqueue\V1\TaskQueueStatus $task_queue_status
      *           Deprecated.
      *           Status of the task queue. Only populated when `include_task_queue_status` is set to true in the request.
@@ -111,6 +132,11 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
      *           Deprecated.
      *           Only returned in ENHANCED mode.
      *           This map contains Task Queue information for each Build ID. Empty string as key value means unversioned.
+     *     @type int|string $loaded_single_session_queues
+     *           EXPERIMENTAL. This field is subject to change or removal in the future.
+     *           The approximate count of loaded single-session queues in matching service for the whole namespace.
+     *           Meant for use of scaling controllers to limit concurrency of single-session workers.
+     *           Only set if `report_stats` is set on the request.
      * }
      */
     public function __construct($data = NULL) {
@@ -327,6 +353,35 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     * the root partition. When false, fairness keys and weights set on tasks do not affect
+     * dispatch order.
+     *
+     * Generated from protobuf field <code>bool fairness_enabled = 9;</code>
+     * @return bool
+     */
+    public function getFairnessEnabled()
+    {
+        return $this->fairness_enabled;
+    }
+
+    /**
+     * Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     * the root partition. When false, fairness keys and weights set on tasks do not affect
+     * dispatch order.
+     *
+     * Generated from protobuf field <code>bool fairness_enabled = 9;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setFairnessEnabled(bool $var)
+    {
+        $this->fairness_enabled = $var;
+
+        return $this;
+    }
+
+    /**
      * Deprecated.
      * Status of the task queue. Only populated when `include_task_queue_status` is set to true in the request.
      *
@@ -407,6 +462,38 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
             @trigger_error('versions_info is deprecated.', E_USER_DEPRECATED);
         }
         $this->versions_info = $arr;
+
+        return $this;
+    }
+
+    /**
+     * EXPERIMENTAL. This field is subject to change or removal in the future.
+     * The approximate count of loaded single-session queues in matching service for the whole namespace.
+     * Meant for use of scaling controllers to limit concurrency of single-session workers.
+     * Only set if `report_stats` is set on the request.
+     *
+     * Generated from protobuf field <code>int64 loaded_single_session_queues = 10;</code>
+     * @return int|string
+     */
+    public function getLoadedSingleSessionQueues()
+    {
+        return $this->loaded_single_session_queues;
+    }
+
+    /**
+     * EXPERIMENTAL. This field is subject to change or removal in the future.
+     * The approximate count of loaded single-session queues in matching service for the whole namespace.
+     * Meant for use of scaling controllers to limit concurrency of single-session workers.
+     * Only set if `report_stats` is set on the request.
+     *
+     * Generated from protobuf field <code>int64 loaded_single_session_queues = 10;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setLoadedSingleSessionQueues(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->loaded_single_session_queues = $var;
 
         return $this;
     }
